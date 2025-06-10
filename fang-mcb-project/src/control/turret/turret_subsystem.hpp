@@ -62,8 +62,8 @@ namespace control
             Radians getChassisFieldRotation() const;
             tap::communication::sensors::imu::bmi088::Bmi088& m_imu;
             const Radians m_yawHomeOffset;
-            AmmoBoosterSystem m_ammoBooster;
-            FeederSystem m_feeder;
+            //AmmoBoosterSystem m_ammoBooster;
+            //FeederSystem m_feeder;
             GimbalSystem m_gimbal;
         };
     }

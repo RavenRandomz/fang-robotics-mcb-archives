@@ -18,7 +18,7 @@ namespace control::turret
         FlywheelSystem::Config leftFlywheelConfig;
         FlywheelSystem::Config rightFlywheelConfig;
     };
-        AmmoBoosterSystem(Drivers& drivers, const Config& config);
+        AmmoBoosterSystem(Drivers& drivers, const AmmoBoosterSystem::Config& config);
         void flywheelsOn();
         void flywheelsOff();
         /**
@@ -34,9 +34,11 @@ namespace control::turret
         MetersPerSecond m_ammoVelocity;
         FlywheelSystem m_leftFlywheel;
         FlywheelSystem m_rightFlywheel;
-        
-        bool m_flywheelStatus{false};
 
+        bool m_flywheelStatus{false};
+        
+        
+        
         static constexpr MetersPerSecond k_stillSpeed{0};
 
     };

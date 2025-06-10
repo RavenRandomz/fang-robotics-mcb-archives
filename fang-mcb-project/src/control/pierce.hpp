@@ -45,7 +45,7 @@ namespace control
         turret::TurretSubsystem m_turret;
 
         chassis::FieldMecanumCommand m_fieldMecanumCommand;
-        turret::TurretAimCommand m_turretAimCommand;
+        //turret::TurretAimCommand m_turretAimCommand;
     };//class Robot
 }//namspace control
 #endif

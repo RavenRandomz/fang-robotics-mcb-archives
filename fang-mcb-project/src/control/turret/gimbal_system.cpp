@@ -6,8 +6,8 @@ namespace control
     {
         GimbalSystem::GimbalSystem(Drivers& drivers, const Config& config)
         :   m_minPitch{config.minPitch}, m_maxPitch{config.maxPitch},
-            m_pitchMotor{drivers, config.pitchMotorConfig},
-            m_yawMotor{drivers, config.yawMotorConfig}
+            m_pitchMotor{drivers, config.pitchMotorConfig}
+            //m_yawMotor{drivers, config.yawMotorConfig}
         {
         }
 
@@ -24,34 +24,34 @@ namespace control
 
         Radians GimbalSystem::getPitch() const
         {
-            return m_pitchMotor.getPosition();
+            //return m_pitchMotor.getPosition();
         }
 
         void GimbalSystem::setYaw(const Radians& yaw)
         {
-            m_yawMotor.setTargetPosition(yaw);
+            //m_yawMotor.setTargetPosition(yaw);
         }
 
         void GimbalSystem::addYaw(const Radians& angle)
         {
-            setYaw(getYaw() + angle);
+            //setYaw(getYaw() + angle);
         }
 
         Radians GimbalSystem::getYaw() const
         {
-            return m_yawMotor.getPosition();
+            //return m_yawMotor.getPosition();
         }
 
         void GimbalSystem::update()
         {
-            m_pitchMotor.update();
-            m_yawMotor.update();
+            //m_pitchMotor.update();
+            //m_yawMotor.update();
         }
 
         void GimbalSystem::initialize()
         {
-            m_pitchMotor.initialize();
-            m_yawMotor.initialize();
+            //m_pitchMotor.initialize();
+            //m_yawMotor.initialize();
         }
     }
 }

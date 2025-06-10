@@ -8,40 +8,40 @@ namespace control
         :   Subsystem(&drivers),
             m_imu{drivers.bmi088},
             m_yawHomeOffset{config.yawHomeOffset},
-            m_ammoBooster{drivers, config.ammoBoosterConfig},
-            m_feeder{drivers, config.feederConfig},
+            //m_ammoBooster{drivers, config.ammoBoosterConfig}
+            //m_feeder{drivers, config.feederConfig},
             m_gimbal{drivers, config.gimbalConfig}
         {
         }
 
         void TurretSubsystem::flywheelsOn()
         {
-            m_ammoBooster.flywheelsOn();
+            //m_ammoBooster.flywheelsOn();
         }
 
         void TurretSubsystem::flywheelsOff()
         {
             //Prevent the feeder from jamming balls into still flywheels
             autoFireOff();
-            m_ammoBooster.flywheelsOff();
+            //m_ammoBooster.flywheelsOff();
         }
 
         void TurretSubsystem::autoFireOn()
         {
-            if(m_ammoBooster.getFlywheelStatus())
-            {
-                m_feeder.feedOn();
-            }
+            //if(m_ammoBooster.getFlywheelStatus())
+            //{
+            //    m_feeder.feedOn();
+            //}
         }
 
         void TurretSubsystem::autoFireOff()
         {
-            m_feeder.feedOff();
+            //m_feeder.feedOff();
         }
 
         void TurretSubsystem::setPitch(const Radians& pitch)
         {
-            m_gimbal.setPitch(pitch);
+            //m_gimbal.setPitch(pitch);
         }
 
         void TurretSubsystem::setFieldYaw(const Radians& yaw)
@@ -68,7 +68,7 @@ namespace control
             //The difference between the yaw motor zero position
             //and the robot forward position is 45
             //The motor most be told to have a position of 45
-            m_gimbal.setYaw(yaw - m_yawHomeOffset);
+            //m_gimbal.setYaw(yaw - m_yawHomeOffset);
         }
 
         Radians TurretSubsystem::getRobotwiseYaw() const
@@ -76,7 +76,7 @@ namespace control
             //If the motor's yaw is 30 degrees
             //And the offset to the forward direction is 40 degree
             //The motor is 70 degrees relative to the forward direction
-            return m_gimbal.getYaw()  + m_yawHomeOffset;
+            //return m_gimbal.getYaw()  + m_yawHomeOffset;
         }
 
         Radians TurretSubsystem::getChassisFieldRotation() const
@@ -90,9 +90,9 @@ namespace control
 
         void TurretSubsystem::refresh()
         {
-            m_ammoBooster.update();
-            m_feeder.update();
-            m_gimbal.update();
+            //m_ammoBooster.update();
+            //m_feeder.update();
+            //m_gimbal.update();
         }
     }
 }

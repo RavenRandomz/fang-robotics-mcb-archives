@@ -3,10 +3,12 @@
 
 namespace control::turret
 {
+
     AmmoBoosterSystem::AmmoBoosterSystem(Drivers& drivers, const Config& config)
-    :  m_ammoVelocity{config.ammoVelocity}, m_leftFlywheel{drivers, config.leftFlywheelConfig}, m_rightFlywheel{drivers, config.rightFlywheelConfig}
+    :   m_ammoVelocity{config.ammoVelocity},
+        m_leftFlywheel{drivers, config.leftFlywheelConfig},
+        m_rightFlywheel{drivers,config.rightFlywheelConfig}
     {
-        setAmmoVelocity(config.ammoVelocity);
     }
 
     void AmmoBoosterSystem::flywheelsOn()
@@ -33,20 +35,20 @@ namespace control::turret
 
     void AmmoBoosterSystem::setRimSpeeds(const MetersPerSecond& speed)
     {
-        m_leftFlywheel.setTargetRimSpeed(speed);
-        m_rightFlywheel.setTargetRimSpeed(speed);
+        //m_leftFlywheel.setTargetRimSpeed(speed);
+        //m_rightFlywheel.setTargetRimSpeed(speed);
         
     }
 
     void AmmoBoosterSystem::update()
     {
-        m_leftFlywheel.update();
-        m_rightFlywheel.update();
+        //m_leftFlywheel.update();
+        //m_rightFlywheel.update();
     }
 
     void AmmoBoosterSystem::initialize()
     {
-        m_leftFlywheel.initialize();
-        m_rightFlywheel.initialize();
+        //m_leftFlywheel.initialize();
+        //m_rightFlywheel.initialize();
     }
 }
