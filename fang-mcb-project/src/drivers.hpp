@@ -32,6 +32,8 @@ public:
     Drivers() : tap::Drivers{} {}
 
 public:
+    Drivers(const Drivers&) = delete;
+    Drivers& operator=(const Drivers&) =  delete;
     control::InputHandler inputHandler{remote};
 
 };  // class Drivers
