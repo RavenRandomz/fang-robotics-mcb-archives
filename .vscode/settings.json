@@ -87,7 +87,8 @@
         "shared_mutex": "cpp",
         "stdfloat": "cpp",
         "text_encoding": "cpp",
-        "typeindex": "cpp"
+        "typeindex": "cpp",
+        "assert.h": "c"
     },
     "C_Cpp.errorSquiggles": "Enabled",
     "C_Cpp.default.includePath": [
