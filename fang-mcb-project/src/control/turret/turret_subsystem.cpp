@@ -41,7 +41,7 @@ namespace control
 
         void TurretSubsystem::setPitch(const Radians& pitch)
         {
-            //m_gimbal.setPitch(pitch);
+            m_gimbal.setPitch(pitch);
         }
 
         void TurretSubsystem::setFieldYaw(const Radians& yaw)

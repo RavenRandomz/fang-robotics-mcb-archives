@@ -24,7 +24,7 @@ namespace control
 
         Radians GimbalSystem::getPitch() const
         {
-            //return m_pitchMotor.getPosition();
+            return m_pitchMotor.getPosition();
         }
 
         void GimbalSystem::setYaw(const Radians& yaw)
@@ -44,13 +44,13 @@ namespace control
 
         void GimbalSystem::update()
         {
-            //m_pitchMotor.update();
+            m_pitchMotor.update();
             //m_yawMotor.update();
         }
 
         void GimbalSystem::initialize()
         {
-            //m_pitchMotor.initialize();
+            m_pitchMotor.initialize();
             //m_yawMotor.initialize();
         }
     }

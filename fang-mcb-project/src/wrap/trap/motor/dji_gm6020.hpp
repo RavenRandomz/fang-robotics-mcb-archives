@@ -62,6 +62,9 @@ namespace trap
 
             mockable ~DjiGM6020() = default;
 
+            DjiGM6020(const DjiGM6020&) = delete;
+            DjiGM6020& operator=(const DjiGM6020&) =  delete;
+
             /**
              * Must be called regularly to update the motor pid and set the motor output
              */
