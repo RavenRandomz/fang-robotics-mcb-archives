@@ -47,14 +47,11 @@
 #include "control/robot.hpp"
 #include "configuration/chassis_config.hpp"
 #include "motors/gearboxrepeatultramk2.hpp"
-<<<<<<< HEAD
 #include "trap/motor/dji_gm6020.hpp"
 #include "trap/motor/dji_m3508.hpp"
 #include "trap/motor/dji_m2006.hpp"
-=======
 #include "control/chassis/chassis_subsystem.hpp"
 #include "data/directionality.hpp"
->>>>>>> drivers-reference
 
 #include <iostream>
 
@@ -98,8 +95,8 @@ int main()
     //trap::motor::DjiGM6020 motor{*drivers, config};
 
     trap::motor::DjiSpeedPid::Config motorPidConfig{25, 10, 0 ,50000, trap::motor::DjiM2006::k_maxOutput};
-    trap::motor::DjiM2006::Config config{static_cast<tap::motor::MotorId>(tap::motor::MOTOR1), tap::can::CanBus::CAN_BUS1, "epic", false, trap::motor::DjiM2006::k_factoryGearboxRatio, motorPidConfig};
-    trap::motor::DjiM2006 motor{*drivers, config};
+    trap::motor::DjiM2006::Config config{static_cast<tap::motor::MotorId>(tap::motor::MOTOR3), tap::can::CanBus::CAN_BUS1, "epic", false, trap::motor::DjiM2006::k_factoryGearboxRatio, motorPidConfig};
+    trap::motor::DjiM2006 motor{drivers, config};
 
     //tap::motor::DjiMotor djiDriver{drivers, tap::motor::MOTOR5, tap::can::CanBus::CAN_BUS1, false, "cool"};
 
@@ -110,7 +107,6 @@ int main()
     motor.initialize();
     motor.setTargetSpeed(30_rpm);
    //motor.setDesiredOutput(1000);
->>>>>>> drivers-reference
 
 #ifdef PLATFORM_HOSTED
     tap::motor::motorsim::DjiMotorSimHandler::getInstance()->resetMotorSims();
