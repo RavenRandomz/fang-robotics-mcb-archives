@@ -89,7 +89,7 @@ int main()
     drivers.pwm.setTimerFrequency(tap::gpio::Pwm::TIMER1, Hertz{config::chassis::k_chassisPwmFreq}.to<double>());
     //control::chassis::ChassisSubsystem subsystem{*drivers_ptr, config::chassis::k_defaultConfig};
 
-    //robot.initializeSubsystemCommands();
+    robot.initializeSubsystemCommands();
     //subsystem.initialize();
     //Crash detection hack of hacks
     //If the code crashes, the blue light will stay on for 2 seconds

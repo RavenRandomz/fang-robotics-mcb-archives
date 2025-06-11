@@ -9,26 +9,26 @@ namespace control
     namespace pierceConfig
     {
         using namespace units::literals;
-        const MetersPerSecond k_ammoBoosterVelocity{20_fps};
-        const Degrees k_gimbalYawHomeOffset{0};
-        const Degrees k_minPitch{-30};
-        const Degrees k_maxPitch{30};
-        const int k_roundsPerRevolution{7};
-        const Hertz k_fireRate{10};
-        const double k_feederMotorGearRatio{trap::motor::DjiM2006::k_factoryGearboxRatio};
-        const config::motion::TurretConfig k_pierceTurretMotionConfig
+        static const MetersPerSecond k_ammoBoosterVelocity{20_fps};
+        static const Degrees k_gimbalYawHomeOffset{0};
+        static const Degrees k_minPitch{-30};
+        static const Degrees k_maxPitch{30};
+        static const int k_roundsPerRevolution{7};
+        static const Hertz k_fireRate{10};
+        static const double k_feederMotorGearRatio{trap::motor::DjiM2006::k_factoryGearboxRatio};
+        static const config::motion::TurretConfig k_pierceTurretMotionConfig
         {
             10_rpm,
             10_rpm    
         };
 
-        const Meters k_flywheelRadius{30_mm};
-        const tap::can::CanBus k_turretCanBus{tap::can::CanBus::CAN_BUS1};
-        const double k_flywheelGearRatio{1.0};
+        static const Meters k_flywheelRadius{30_mm};
+        static const tap::can::CanBus k_turretCanBus{tap::can::CanBus::CAN_BUS1};
+        static const double k_flywheelGearRatio{1.0};
 
         using FlywheelMotor = turret::FlywheelSystem::DriveMotor;
 
-        const FlywheelMotor::DjiSpeedPid::Config k_flywheelPidConfig
+        static const FlywheelMotor::DjiSpeedPid::Config k_flywheelPidConfig
         {
             1000,
             1,
@@ -37,7 +37,7 @@ namespace control
             FlywheelMotor::k_maxOutput
         };
 
-        const turret::FlywheelSystem::DriveMotor::Config k_leftFlywheelMotorConfig
+        static const turret::FlywheelSystem::DriveMotor::Config k_leftFlywheelMotorConfig
         {
             tap::motor::MOTOR4,
             k_turretCanBus,
@@ -47,7 +47,7 @@ namespace control
             k_flywheelPidConfig
         };
 
-        const turret::FlywheelSystem::DriveMotor::Config k_rightFlywheelMotorConfig 
+        static const turret::FlywheelSystem::DriveMotor::Config k_rightFlywheelMotorConfig
         {
             tap::motor::MOTOR5,
             k_turretCanBus,
@@ -57,19 +57,19 @@ namespace control
             k_flywheelPidConfig
         };
 
-        const turret::FlywheelSystem::Config k_leftFlywheelConfig
+        static const turret::FlywheelSystem::Config k_leftFlywheelConfig
         {
             k_flywheelRadius,
             k_leftFlywheelMotorConfig
         };
 
-        const turret::FlywheelSystem::Config k_rightFlywheelConfig 
+        static const turret::FlywheelSystem::Config k_rightFlywheelConfig
         {
             k_flywheelRadius,
             k_rightFlywheelMotorConfig 
         };
 
-        const turret::AmmoBoosterSystem::Config k_ammoBoosterConfig
+        static const turret::AmmoBoosterSystem::Config k_ammoBoosterConfig
         {
             k_ammoBoosterVelocity,
             k_leftFlywheelConfig,
@@ -78,7 +78,7 @@ namespace control
 
         using FeederMotor = turret::FeederSystem::DriveMotor;
 
-        const FeederMotor::DjiSpeedPid::Config k_feederMotorPidConfig
+        static const FeederMotor::DjiSpeedPid::Config k_feederMotorPidConfig
         {
             1000,
             1,
@@ -87,7 +87,7 @@ namespace control
             FeederMotor::k_maxOutput
         };
 
-        const FeederMotor::Config k_feederMotorConfig
+        static const FeederMotor::Config k_feederMotorConfig
         {
             tap::motor::MOTOR3,
             k_turretCanBus,
@@ -97,7 +97,7 @@ namespace control
             k_feederMotorPidConfig 
         };
 
-        const turret::FeederSystem::Config k_feederConfig
+        static const turret::FeederSystem::Config k_feederConfig
         {
             k_roundsPerRevolution,
             k_fireRate,
@@ -106,7 +106,7 @@ namespace control
 
         using GimbalMotor = turret::GimbalSystem::PositionMotor;
 
-        const GimbalMotor::DjiPositionPid::Config k_pitchMotorPidConfig
+        static const GimbalMotor::DjiPositionPid::Config k_pitchMotorPidConfig
         {
             100,
             1,
@@ -115,7 +115,7 @@ namespace control
             GimbalMotor::k_maxOutput
         };
 
-        const GimbalMotor::Config k_pitchMotorConfig 
+        static const GimbalMotor::Config k_pitchMotorConfig
         {
             tap::motor::MOTOR2,
             k_turretCanBus,
@@ -125,7 +125,7 @@ namespace control
             k_pitchMotorPidConfig
         };
 
-        const GimbalMotor::DjiPositionPid::Config k_yawMotorPidConfig
+        static const GimbalMotor::DjiPositionPid::Config k_yawMotorPidConfig
         {
             100,
             1,
@@ -134,7 +134,7 @@ namespace control
             GimbalMotor::k_maxOutput
         };
 
-        const GimbalMotor::Config k_yawMotorConfig 
+        static const GimbalMotor::Config k_yawMotorConfig 
         {
             tap::motor::MOTOR1,
             k_turretCanBus,
@@ -144,7 +144,7 @@ namespace control
             k_yawMotorPidConfig 
         };
 
-        const turret::GimbalSystem::Config k_gimbalConfig
+        static const turret::GimbalSystem::Config k_gimbalConfig
         {
             k_minPitch,
             k_maxPitch,
@@ -153,7 +153,7 @@ namespace control
         };
 
 
-        const turret::TurretSubsystem::Config k_turretConfig
+        static const turret::TurretSubsystem::Config k_turretConfig
         {
             k_gimbalYawHomeOffset,
             k_ammoBoosterConfig,
