@@ -1,6 +1,7 @@
 #include "pierce.hpp"
 #include "drivers.hpp"
 #include "configuration/motion_control_config.hpp"
+#include "configuration/chassis_config.hpp"
 
 
 namespace control
@@ -11,7 +12,7 @@ namespace control
             m_turret{drivers, mk_config.turretConfig},
             m_aimCommnd{m_turret, drivers.inputHandler.getTurretInputs(), mk_config.turretMotionConfig},
             m_activateBoosterCommand{m_turret}
-            //m_chassis{drivers, config::chassis::k_defaultConfig},
+            //m_chassis{drivers, config::chassis::k_defaultConfig}
             //m_fieldMecanumCommand{m_chassis, drivers.inputHandler, config::motion::k_defaultMotionConfig}
     {
     }
@@ -27,6 +28,7 @@ namespace control
     void Pierce::initializeSubsystems()
     {
         m_turret.registerAndInitialize();
+        //m_chassis.registerAndInitialize();
         m_turret.boosterOn();//Hardcoded until command mapper bugs are solved
     }
     

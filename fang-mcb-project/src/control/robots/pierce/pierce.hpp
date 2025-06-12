@@ -6,7 +6,6 @@
 
 #include "control/chassis/chassis_subsystem.hpp"
 #include "control/chassis/field_mecanum_command.hpp"
-#include "configuration/chassis_config.hpp"
 #include "control/turret/turret_subsystem.hpp"
 
 #include "control/robots/pierce/config/turret_config.hpp"
@@ -51,12 +50,12 @@ namespace control
 
         Drivers& m_drivers;
         turret::TurretSubsystem m_turret;
+        //chassis::ChassisSubsystem m_chassis;
 
         turret::AimCommand m_aimCommnd;
         turret::ActivateBoosterCommand m_activateBoosterCommand;
 
         tap::control::HoldCommandMapping m_activateBoosterCommandMapping{&m_drivers, {&m_activateBoosterCommand}, tap::control::RemoteMapState{tap::communication::serial::Remote::Switch::LEFT_SWITCH, tap::communication::serial::Remote::SwitchState::UP}};
-        //chassis::ChassisSubsystem m_chassis;
         //chassis::FieldMecanumCommand m_fieldMecanumCommand;
     };//class Robot
 }//namspace control
