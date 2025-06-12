@@ -87,9 +87,13 @@ int main()
 
     Board::initialize();
     initializeIo(drivers);
+    drivers.pwm.setTimerFrequency(tap::gpio::Pwm::TIMER1, Hertz{config::chassis::k_chassisPwmFreq}.to<double>());
+
 
     Robot robot{drivers};
     robot.initialize();
+
+
 
     //robot.initializeSubsystemCommands();
     const trap::motor::DjiSpeedPid::Config pitchPidConfig{50000, 1000, 20 ,100, trap::motor::DjiGM6020::k_maxOutput};
@@ -100,6 +104,24 @@ int main()
     const trap::motor::DjiSpeedPid::Config yawPidConfig{50000, 1000, 0 ,100, trap::motor::DjiGM6020::k_maxOutput};
     const trap::motor::DjiGM6020::Config yawConfig{static_cast<tap::motor::MotorId>(tap::motor::MOTOR1), tap::can::CanBus::CAN_BUS1, "epi", true,  1.0, yawPidConfig, false};
     //trap::motor::DjiGM6020 motor2{drivers, config2};
+
+    static const motors::GearboxRepeatUltraMk2::UnifiedProperties k_testMotorConfig
+    {
+        24_V,
+        data::motors::Directionality::BIDIRECTIONAL,
+        1.0
+    };
+
+
+    trap::gpio::PwmData k_testMotorPwm
+    {
+        tap::gpio::Pwm::C1,
+        400_Hz
+    };
+    motors::GearboxRepeatUltraMk2 testMotor{drivers, k_testMotorConfig, k_testMotorPwm, false};
+    testMotor.initialize();
+    modm::delay_ms(5000);
+    testMotor.setSpeed(5000_rpm);
 
 
     //using GimbalSystem = control::turret::GimbalSystem;
