@@ -50,7 +50,7 @@ namespace control
 
         Drivers& m_drivers;
         turret::TurretSubsystem m_turret;
-        //chassis::ChassisSubsystem m_chassis;
+        chassis::ChassisSubsystem m_chassis;
 
         turret::AimCommand m_aimCommnd;
         turret::ActivateBoosterCommand m_activateBoosterCommand;

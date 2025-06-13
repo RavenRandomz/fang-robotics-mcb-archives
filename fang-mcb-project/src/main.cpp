@@ -55,6 +55,8 @@
 #include "control/turret/feeder_system.hpp"
 #include "control/turret/ammo_booster_system.hpp"
 
+#include "motors/vortex80aesc.hpp"
+
 #include <iostream>
 
 /* define timers here -------------------------------------------------------*/
@@ -112,16 +114,72 @@ int main()
         1.0
     };
 
+    static const motors::GearboxRepeatUltraMk2::UnifiedProperties k_testMotorConfig2
+    {
+        24_V,
+        data::motors::Directionality::BIDIRECTIONAL,
+        1.0
+    };
 
-    trap::gpio::PwmData k_testMotorPwm
+
+    static const trap::gpio::PwmData k_testMotorPwm
+    {
+        tap::gpio::Pwm::C2,
+        300_Hz
+    };
+
+    static const trap::gpio::PwmData k_testMotorPwm2
     {
         tap::gpio::Pwm::C1,
-        400_Hz
+        300_Hz
     };
-    motors::GearboxRepeatUltraMk2 testMotor{drivers, k_testMotorConfig, k_testMotorPwm, false};
-    testMotor.initialize();
-    modm::delay_ms(5000);
-    testMotor.setSpeed(5000_rpm);
+
+    static const trap::gpio::PwmData k_testMotorPwm3
+    {
+        tap::gpio::Pwm::C3,
+        300_Hz
+    };
+
+    static const trap::gpio::PwmData k_testMotorPwm4
+    {
+        tap::gpio::Pwm::C4,
+        300_Hz
+    };
+    //motors::GearboxRepeatUltraMk2 testMotor{drivers, k_testMotorConfig, k_testMotorPwm, false};
+    //motors::GearboxRepeatUltraMk2 testMotor2{drivers, k_testMotorConfig2, k_testMotorPwm2, false};
+    //motors::GearboxRepeatUltraMk2 testMotor3{drivers, k_testMotorConfig, k_testMotorPwm3, false};
+    //motors::GearboxRepeatUltraMk2 testMotor4{drivers, k_testMotorConfig, k_testMotorPwm4, false};
+    //testMotor.initialize();
+    //testMotor2.initialize();
+
+    modm::delay_ms(1000);
+    logic::motors::Vortex80AEsc vortex2{drivers, {tap::gpio::Pwm::C4, 300_Hz}};
+    vortex2.sendArmingSignal();
+
+    modm::delay_ms(1000);
+    logic::motors::Vortex80AEsc vortex1{drivers, {tap::gpio::Pwm::C3, 300_Hz}};
+    vortex1.sendArmingSignal();
+
+
+    //Map speed range percentage of -1.0 to 1000 us
+    static constexpr math::CoolLerp::Vector2D mk_bidirectionalPoint1{-1.0, 1000.0};
+    //Map speed rnage percentage of 1.0 to 2000 us
+    static constexpr math::CoolLerp::Vector2D mk_bidirectionalPoint2{1.0, 2000.0};
+    math::CoolLerp m_bidirectionalMap{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
+    math::CoolLerp m_bidirectionalMap2{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
+    math::CoolLerp m_bidirectionalMap3{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
+    math::CoolLerp m_bidirectionalMap4{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
+    //logic::motors::Vortex80AEsc vortex3{drivers.pwm, {tap::gpio::Pwm::C1, 300_Hz}};
+    //vortex3.armingRoutine();
+
+
+    //logic::motors::Vortex80AEsc vortex3{drivers.pwm, {tap::gpio::Pwm::C2, 300_Hz}};
+    //vortex3.armingRoutine();
+    //logic::motors::Vortex80AEsc vortex4{drivers.pwm, {tap::gpio::Pwm::C4, 300_Hz}};
+    //vortex4.sendArmingSignal();
+
+    //modm::delay_ms(5000);
+    //testMotor.setSpeed(5000_rpm);
 
 
     //using GimbalSystem = control::turret::GimbalSystem;

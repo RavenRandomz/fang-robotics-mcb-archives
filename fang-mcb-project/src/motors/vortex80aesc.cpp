@@ -17,7 +17,9 @@ namespace logic
     {
 
         Vortex80AEsc::Vortex80AEsc(Drivers& drivers, const trap::gpio::PwmData& pwmData, const Directionality& directionality)
-        : m_drivers{drivers}, m_pwmData{pwmData}, m_directionality{directionality}, mk_cyclePeriod{1.0 / pwmData.pinFrequency}
+        :   m_drivers{drivers}, m_pwmData{pwmData},
+            m_directionality{directionality},
+            mk_cyclePeriod{1.0 / m_pwmData.pinFrequency}
         {
         }
 

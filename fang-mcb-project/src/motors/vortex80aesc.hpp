@@ -50,7 +50,6 @@ namespace logic
             static constexpr double mk_unidirectionalMin {0.0};
             static constexpr double mk_unidirectionalMax {1.0};
 
-            Directionality m_directionality;
 
             static constexpr Microseconds mk_bidirectionalArmingSignal{1500};
             static constexpr Microseconds mk_unidirectionalArmingSignal{1000};
@@ -62,6 +61,7 @@ namespace logic
             static constexpr math::CoolLerp::Vector2D mk_bidirectionalPoint2{1.0, 2000.0};
             math::CoolLerp m_bidirectionalMap{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
 
+
             //Map speed range percentage of 0.0 to 1000 us
             static constexpr math::CoolLerp::Vector2D mk_unidirectionalPoint1{0.0, 1000.0};
             //Map speed rnage percentage of 1.0 to 2000 us
@@ -70,7 +70,9 @@ namespace logic
 
             Drivers& m_drivers;
             trap::gpio::PwmData m_pwmData;
+            Directionality m_directionality;
             const Microseconds mk_cyclePeriod;
+
 
 
             Microseconds calculateUnidirectionalPeriod(double speedRangePercentage) const;
