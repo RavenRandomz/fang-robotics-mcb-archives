@@ -101,15 +101,15 @@ namespace control
         void updateFieldAngle();
             Drivers& m_drivers;
             const ChassisMotorConfig mk_motorConfig;
-            const ChassisDimensionConfig mk_dimensionConfig; 
+            const ChassisDimensionConfig mk_dimensionConfig;
 
             const data::motors::Directionality mk_defaultDirectionality{data::motors::Directionality::BIDIRECTIONAL};
-            DriveMotor m_frontLeftMotor;
-            DriveMotor m_frontRightMotor;
-            DriveMotor m_rearLeftMotor;
-            DriveMotor m_rearRightMotor;
+            //DriveMotor m_frontLeftMotor;
+            //DriveMotor m_frontRightMotor;
+            //DriveMotor m_rearLeftMotor;
+            //DriveMotor m_rearRightMotor;
 
-            logic::chassis::FieldMecanumLogic m_mecanumLogic;
+            //logic::chassis::FieldMecanumLogic m_mecanumLogic;
 
 
             ///If you are facing forward, and the platform moves forward,
