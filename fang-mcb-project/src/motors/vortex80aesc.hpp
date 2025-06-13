@@ -1,5 +1,6 @@
 #ifndef FANG_ROBOTICS_MCB_VORTEX_80A_ESC_LOGIC_H
 #define FANG_ROBOTICS_MCB_VORTEX_80A_ESC_LOGIC_H
+#include "drivers.hpp"
 #include "unitaliases.hpp"
 #include "directionality.hpp"
 
@@ -8,7 +9,6 @@
 
 #include "wrap/trap/communication/pwm_data.hpp"
 
-#include "tap/communication/gpio/pwm.hpp"
 
 namespace logic
 {
@@ -21,7 +21,7 @@ namespace logic
         {
         public:
             using Directionality = data::motors::Directionality;
-            Vortex80AEsc(tap::gpio::Pwm& pwm, const trap::gpio::PwmData& pwmData, const Directionality& directionality = Directionality::BIDIRECTIONAL);
+            Vortex80AEsc(Drivers& drivers, const trap::gpio::PwmData& pwmData, const Directionality& directionality = Directionality::BIDIRECTIONAL);
 
             /**
              * Sends the appropriate arming signal
@@ -68,7 +68,7 @@ namespace logic
             static constexpr math::CoolLerp::Vector2D mk_unidirectionalPoint2{1.0, 2000.0};
             const math::CoolLerp m_unidirectionalMap{mk_unidirectionalPoint1, mk_unidirectionalPoint2};
 
-            tap::gpio::Pwm& m_pwm;
+            Drivers& m_drivers;
             trap::gpio::PwmData m_pwmData;
             const Microseconds mk_cyclePeriod;
 

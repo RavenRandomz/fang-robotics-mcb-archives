@@ -4,7 +4,7 @@
 #include "iwattbudgeter.h"
 #include "units.h"
 
-#include "tap/drivers.hpp"
+#include "drivers.hpp"
 #include "tap/communication/gpio/pwm.hpp"
 #include "unitaliases.hpp"
 #include "vortex80aesc.hpp"
@@ -19,7 +19,7 @@ namespace motors
     class RepeatUltraMk2 : virtual public rail::ISpeedMotor<RPM>
     {
     public:
-        RepeatUltraMk2(tap::Drivers& drivers,
+        RepeatUltraMk2(Drivers& drivers,
                       const Volts& controllerInputVoltage,
                       tap::gpio::Pwm::Pin pwmPin,
                       const Hertz& pinFrequency,
