@@ -152,13 +152,13 @@ int main()
     //testMotor.initialize();
     //testMotor2.initialize();
 
-    modm::delay_ms(1000);
-    logic::motors::Vortex80AEsc vortex2{drivers, {tap::gpio::Pwm::C4, 300_Hz}};
-    vortex2.sendArmingSignal();
+    //modm::delay_ms(1000);
+    //logic::motors::Vortex80AEsc vortex2{drivers, {tap::gpio::Pwm::C4, 300_Hz}};
+    //vortex2.sendArmingSignal();
 
-    modm::delay_ms(1000);
-    logic::motors::Vortex80AEsc vortex1{drivers, {tap::gpio::Pwm::C3, 300_Hz}};
-    vortex1.sendArmingSignal();
+    //modm::delay_ms(1000);
+    //logic::motors::Vortex80AEsc vortex1{drivers, {tap::gpio::Pwm::C3, 300_Hz}};
+    //vortex1.sendArmingSignal();
 
 
     //Map speed range percentage of -1.0 to 1000 us
@@ -169,6 +169,20 @@ int main()
     math::CoolLerp m_bidirectionalMap2{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
     math::CoolLerp m_bidirectionalMap3{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
     math::CoolLerp m_bidirectionalMap4{mk_bidirectionalPoint1, mk_bidirectionalPoint2};
+    Microseconds period {1 / 300_Hz };
+    drivers.pwm.write(1500.0_us / period, tap::gpio::Pwm::C1);
+    drivers.pwm.write(1500.0_us / period, tap::gpio::Pwm::C2);
+    drivers.pwm.write(1500.0_us / period, tap::gpio::Pwm::C3);
+    drivers.pwm.write(1500.0_us / period, tap::gpio::Pwm::C4);
+
+    Microseconds speedPeriod{1600};
+
+    modm::delay_ms(3000);
+
+    drivers.pwm.write(speedPeriod / period, tap::gpio::Pwm::C1);
+    drivers.pwm.write(speedPeriod / period, tap::gpio::Pwm::C2);
+    drivers.pwm.write(speedPeriod / period, tap::gpio::Pwm::C3);
+    drivers.pwm.write(speedPeriod / period, tap::gpio::Pwm::C4);
     //logic::motors::Vortex80AEsc vortex3{drivers.pwm, {tap::gpio::Pwm::C1, 300_Hz}};
     //vortex3.armingRoutine();
 
