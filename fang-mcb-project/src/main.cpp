@@ -88,6 +88,7 @@ int main()
     Board::initialize();
     initializeIo(drivers);
 
+    drivers.pwm.setTimerFrequency(tap::gpio::Pwm::TIMER1, Hertz{config::chassis::k_chassisPwmFreq}.to<double>());
     Robot robot{drivers};
     robot.initialize();
 
