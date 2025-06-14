@@ -1,5 +1,12 @@
 #ifndef UNIT_ALIASES_HPP_SDLDDFLKJSKFJELKFJAS
 #define UNIT_ALIASES_HPP_SDLDDFLKJSKFJELKFJAS
+//stm32 hates doubles will lead to eventual RAM overflow
+#define UNIT_LIB_DEFAULT_TYPE float
+
+#if !defined(PLATFORM_HOSTED) && defined(ENV_UNIT_TESTS)
+//embedded applications get bloated from iostream references
+#define UNIT_LIB_DISABLE_IOSTREAM
+#endif
 #include "units.h"
 
 using NewtonMeters = units::torque::newton_meter_t;
