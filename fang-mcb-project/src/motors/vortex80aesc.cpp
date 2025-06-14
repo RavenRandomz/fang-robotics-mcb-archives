@@ -37,10 +37,10 @@ namespace logic
         void Vortex80AEsc::armingRoutine()
         {
             sendArmingSignal();
-            modm::delay_ms(mk_armingPeriod.to<double>());
+            modm::delay_ms(mk_armingPeriod.to<float>());
         }
 
-        void Vortex80AEsc::setSpeed(double speedRangePercentage)
+        void Vortex80AEsc::setSpeed(float speedRangePercentage)
         {
             setPulseDuration(calculatePeriod(speedRangePercentage));
         }
@@ -48,11 +48,11 @@ namespace logic
         void Vortex80AEsc::setPulseDuration(const Microseconds& duration)
         {
             assert(duration <= mk_cyclePeriod && "The pulse duration exceeds cycle period");
-            const double dutyCycle{duration / mk_cyclePeriod}; //Self explanatory if you know pwm lol
+            const float dutyCycle{duration / mk_cyclePeriod}; //Self explanatory if you know pwm lol
             pwmWrite(dutyCycle);
         }
 
-        Microseconds Vortex80AEsc::calculatePeriod(double speedRangePercentage) const
+        Microseconds Vortex80AEsc::calculatePeriod(float speedRangePercentage) const
         {
             Microseconds period{0};
             switch (m_directionality)
@@ -68,13 +68,13 @@ namespace logic
             return period;
         }
 
-        Microseconds Vortex80AEsc::calculateUnidirectionalPeriod(double speedRangePercentage) const
+        Microseconds Vortex80AEsc::calculateUnidirectionalPeriod(float speedRangePercentage) const
         {
             //assert(mk_unidirectionalMin <= speedRangePercentage && speedRangePercentage <= mk_unidirectionalMax && "Unidirectional limit is [0,1]");
             return Microseconds{m_unidirectionalMap.interpolate(speedRangePercentage)};
         }
 
-        Microseconds Vortex80AEsc::calculateBidirectionalPeriod(double speedRangePercentage) const
+        Microseconds Vortex80AEsc::calculateBidirectionalPeriod(float speedRangePercentage) const
         {
             //assert(mk_bidirectionalMin <= speedRangePercentage && speedRangePercentage <= mk_bidirectionalMax && "Bidirectional limit is [-1,1]");
             return Microseconds{m_bidirectionalMap.interpolate(speedRangePercentage)};
@@ -90,7 +90,7 @@ namespace logic
             return m_directionality;
         }
 
-        void Vortex80AEsc::pwmWrite(double dutyCycle)
+        void Vortex80AEsc::pwmWrite(float dutyCycle)
         {
             m_pwm.write(dutyCycle, m_pwmData.pwmPin);
         }

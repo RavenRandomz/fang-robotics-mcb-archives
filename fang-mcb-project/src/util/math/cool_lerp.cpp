@@ -13,7 +13,7 @@ namespace math
         //assert(dataPoint2.x != dataPoint1.x && "Undefined slope");
     }
 
-    double CoolLerp::interpolate(double input) const
+    float CoolLerp::interpolate(float input) const
     {
         //Set the input relative to the lowest input
         //This is done so that when the percentage is calculated,
@@ -21,9 +21,9 @@ namespace math
         //dataPoint 1's input (the lesser of the two)
         //and 1 if the input is equal to dataPoint 2's input
         //the higher of the two 
-        const double leastDataInput{mk_dataPoint1.x} ;
-        const double shiftedInput{input - leastDataInput};
-        const double percentage{shiftedInput / mk_input_range};
+        const float leastDataInput{mk_dataPoint1.x} ;
+        const float shiftedInput{input - leastDataInput};
+        const float percentage{shiftedInput / mk_input_range};
 
         return std::lerp(mk_dataPoint1.y, mk_dataPoint2.y, percentage);
     }

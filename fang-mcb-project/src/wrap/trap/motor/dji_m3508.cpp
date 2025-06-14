@@ -15,7 +15,7 @@ namespace trap
         }
 
         DjiM3508::DjiM3508(Drivers& drivers, tap::motor::MotorId motorId, tap::can::CanBus canBus,
-                           const char* name, bool inverted, double gearRatio, const DjiSpeedPid::Config& speedPidConfig)
+                           const char* name, bool inverted, float gearRatio, const DjiSpeedPid::Config& speedPidConfig)
         : m_drivers{drivers},
           m_djiMotor{&drivers, motorId, canBus, inverted, name, mk_requiredCurrentMode, gearRatio},
           m_gearRatio{gearRatio},

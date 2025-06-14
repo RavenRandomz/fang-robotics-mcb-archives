@@ -88,8 +88,8 @@ namespace trap
                 /**
                  * Mercy constructor
                  */
-                Config(double p, double i, double d, double maxIntegralAccumulation, double maxOutput, double errorDerivativeFloor,
-                       double errorDeadzone = 0.0, double tQDerivativeKalman = 1.0, double tRDerivativeKalman = 0.0, tRProportionalKalman = 1.0)
+                Config(float p, float i, float d, float maxIntegralAccumulation, float maxOutput, float errorDerivativeFloor,
+                       float errorDeadzone = 0.0, float tQDerivativeKalman = 1.0, float tRDerivativeKalman = 0.0, tRProportionalKalman = 1.0)
                 : Config{PUnit{p} IUnit{i}, DUnit{d}, IntegralAccumulationUnit{maxIntegralAccumulation}, ControlUnit{maxOutput}, ErrorUnit{errorDerivativeFloor},
                   ErrorUnit{errorDeadzone}, tQDerivativeKalman, tRDerivativeKalman, tQProportionalKalman, tRProportionalKalman}
                 {}

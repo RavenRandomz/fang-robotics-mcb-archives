@@ -13,7 +13,7 @@ namespace math
     class CoolLerp
     {
     public:
-        using Vector2D = data::math::Vector2D<double>;
+        using Vector2D = data::math::Vector2D<float>;
         /**
          * x corresponds to the intput
          * y corresponds to the output
@@ -23,11 +23,11 @@ namespace math
          */
         CoolLerp(const Vector2D& dataPoint1, const Vector2D& dataPoint2);
 
-        double interpolate(double input) const;
+        float interpolate(float input) const;
     private:
         const Vector2D mk_dataPoint1;
         const Vector2D mk_dataPoint2;
-        const double mk_input_range;
+        const float mk_input_range;
     };
 }
 #endif

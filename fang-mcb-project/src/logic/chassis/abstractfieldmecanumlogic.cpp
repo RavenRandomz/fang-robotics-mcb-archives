@@ -7,13 +7,13 @@ namespace logic
 {
     namespace chassis
     {
-        void AbstractFieldMecanumLogic::setMotion(const Translation2D& translation, double rotationOffset)
+        void AbstractFieldMecanumLogic::setMotion(const Translation2D& translation, float rotationOffset)
         {
             setRotationOffset(rotationOffset);
             setTranslation(translation);
         }
 
-        void AbstractFieldMecanumLogic::setTotalMotion(const Translation2D& translation, double rotationOffset, const Radians& robotAngle)
+        void AbstractFieldMecanumLogic::setTotalMotion(const Translation2D& translation, float rotationOffset, const Radians& robotAngle)
         {
             setRobotAngle(robotAngle);
             setRotationOffset(rotationOffset);
@@ -37,7 +37,7 @@ namespace logic
             m_robotMecanumLogic.setTranslation(fieldToRobotTranslation(translation));
         }
 
-        void AbstractFieldMecanumLogic::setRotationOffset(double rotationOffset)
+        void AbstractFieldMecanumLogic::setRotationOffset(float rotationOffset)
         {
             m_robotMecanumLogic.setRotationOffset(rotationOffset);
         }
@@ -52,7 +52,7 @@ namespace logic
             return m_fieldTranslation;
         }
 
-        double AbstractFieldMecanumLogic::getRotationOffset() const
+        float AbstractFieldMecanumLogic::getRotationOffset() const
         {
             return m_robotMecanumLogic.getRotationOffset();
         }
@@ -74,22 +74,22 @@ namespace logic
             return util::math::rotateVector2D(translation, m_robotAngle);
         }
 
-        double AbstractFieldMecanumLogic::getFrontRightWheelSpeed() const
+        float AbstractFieldMecanumLogic::getFrontRightWheelSpeed() const
         {
             return m_robotMecanumLogic.getFrontRightWheelSpeed();
         }
 
-        double AbstractFieldMecanumLogic::getFrontLeftWheelSpeed() const
+        float AbstractFieldMecanumLogic::getFrontLeftWheelSpeed() const
         {
             return m_robotMecanumLogic.getFrontLeftWheelSpeed();
         }
 
-        double AbstractFieldMecanumLogic::getRearLeftWheelSpeed() const
+        float AbstractFieldMecanumLogic::getRearLeftWheelSpeed() const
         {
             return m_robotMecanumLogic.getRearLeftWheelSpeed();
         }
 
-        double AbstractFieldMecanumLogic::getRearRightWheelSpeed() const
+        float AbstractFieldMecanumLogic::getRearRightWheelSpeed() const
         {
             return m_robotMecanumLogic.getRearRightWheelSpeed();
         }

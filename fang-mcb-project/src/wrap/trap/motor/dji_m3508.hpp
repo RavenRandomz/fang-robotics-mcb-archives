@@ -25,7 +25,7 @@ namespace trap
                 tap::can::CanBus canBus;
                 const char* name;
                 bool inverted;
-                double gearRatio;
+                float gearRatio;
                 DjiSpeedPid::Config speedPidConfig;
             };
             DjiM3508(Drivers& drivers, const Config& config);
@@ -40,7 +40,7 @@ namespace trap
              * the code from continuing.
              */
             DjiM3508(Drivers& drivers, tap::motor::MotorId motorId, tap::can::CanBus canBus,
-                     const char* name, bool inverted, double gearRatio, const DjiSpeedPid::Config& speedConfig);
+                     const char* name, bool inverted, float gearRatio, const DjiSpeedPid::Config& speedConfig);
 
 
             /**
@@ -87,13 +87,13 @@ namespace trap
         /// @brief Maximum output that can be sent to the C620 controller
         static constexpr DjiMotorOutput k_maxOutput{tap::motor::DjiMotor::MAX_OUTPUT_C620};
         /// @brief The gear ratio for the gearbox that the m3508 ships with.
-        static constexpr double k_factoryGearboxRatio{tap::motor::DjiMotorEncoder::GEAR_RATIO_M3508};
+        static constexpr float k_factoryGearboxRatio{tap::motor::DjiMotorEncoder::GEAR_RATIO_M3508};
         private:
             Drivers& m_drivers;
             tap::motor::DjiMotor m_djiMotor;
             DjiSpeedPid m_speedPid;
             RPM m_targetSpeed{0.0};
-            double m_gearRatio;
+            float m_gearRatio;
 
             //Current control in DjiMotor is for the GM6020s only
             //Setting it to true will mean the motor does not respond

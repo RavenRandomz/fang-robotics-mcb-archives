@@ -25,7 +25,7 @@ namespace trap
                 tap::can::CanBus canBus;
                 const char* name;
                 bool inverted;
-                double gearRatio;
+                float gearRatio;
                 DjiSpeedPid::Config speedPidConfig;
             };
             DjiM2006(Drivers& drivers, const Config& config);
@@ -40,7 +40,7 @@ namespace trap
              * the code from continuing.
              */
             DjiM2006(Drivers& drivers, tap::motor::MotorId motorId, tap::can::CanBus canBus,
-                     const char* name, bool inverted, double gearRatio, const DjiSpeedPid::Config& speedConfig);
+                     const char* name, bool inverted, float gearRatio, const DjiSpeedPid::Config& speedConfig);
 
 
             mockable ~DjiM2006() = default;
@@ -89,11 +89,11 @@ namespace trap
         static constexpr DjiMotorOutput k_maxOutput{tap::motor::DjiMotor::MAX_OUTPUT_C610};
 
         /// @brief gear ratio of the gearbox that usually ships with the motor.
-        static constexpr double k_factoryGearboxRatio{tap::motor::DjiMotorEncoder::GEAR_RATIO_M2006};
+        static constexpr float k_factoryGearboxRatio{tap::motor::DjiMotorEncoder::GEAR_RATIO_M2006};
         private:
             tap::motor::DjiMotor m_djiMotor;
             //DjiSpeedPid m_speedPid;
-            const double m_gearRatio;
+            const float m_gearRatio;
 
             RPM m_targetSpeed{0.0};
 

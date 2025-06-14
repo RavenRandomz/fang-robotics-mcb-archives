@@ -53,7 +53,7 @@ namespace control
             //Slightly risky use to convert to preoper unit. It is not too risky since
             //We are simply converting from the frequency into how often revolutions happen.
             //This gets implicitly converted into RPM :)
-            const units::angular_velocity::revolutions_per_second_t revolutionsPerSecond {revolutionFrequency.to<double>()};
+            const units::angular_velocity::revolutions_per_second_t revolutionsPerSecond {revolutionFrequency.to<float>()};
             return revolutionsPerSecond;
         }
     }

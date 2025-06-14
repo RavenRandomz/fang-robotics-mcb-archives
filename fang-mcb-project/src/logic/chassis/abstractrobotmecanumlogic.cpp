@@ -4,7 +4,7 @@ namespace logic
 {
     namespace chassis
     {
-        void AbstractRobotMecanumLogic::setMotion(const Translation2D& translation, double rotationalOffset)
+        void AbstractRobotMecanumLogic::setMotion(const Translation2D& translation, float rotationalOffset)
         {
             setTranslation(translation);
             setRotationOffset(rotationalOffset);
@@ -15,7 +15,7 @@ namespace logic
             m_translation = translation;
         }
 
-        void AbstractRobotMecanumLogic::setRotationOffset(double rotationalOffset)
+        void AbstractRobotMecanumLogic::setRotationOffset(float rotationalOffset)
         {
             m_rotationOffset = rotationalOffset;
         }
@@ -25,7 +25,7 @@ namespace logic
             return m_translation;
         }
 
-        double AbstractRobotMecanumLogic::getRotationOffset() const
+        float AbstractRobotMecanumLogic::getRotationOffset() const
         {
             return m_rotationOffset;
         }
@@ -36,22 +36,22 @@ namespace logic
                                  getRearLeftWheelSpeed(),  getRearRightWheelSpeed()};
         }
 
-        double AbstractRobotMecanumLogic::getFrontLeftWheelSpeed() const
+        float AbstractRobotMecanumLogic::getFrontLeftWheelSpeed() const
         {
             return m_translation.y + m_translation.x - m_rotationOffset;
         }
 
-        double AbstractRobotMecanumLogic::getFrontRightWheelSpeed() const
+        float AbstractRobotMecanumLogic::getFrontRightWheelSpeed() const
         {
             return m_translation.y - m_translation.x + m_rotationOffset;
         }
 
-        double AbstractRobotMecanumLogic::getRearLeftWheelSpeed() const
+        float AbstractRobotMecanumLogic::getRearLeftWheelSpeed() const
         {
             return m_translation.y - m_translation.x - m_rotationOffset;
         }
 
-        double AbstractRobotMecanumLogic::getRearRightWheelSpeed() const
+        float AbstractRobotMecanumLogic::getRearRightWheelSpeed() const
         {
             return m_translation.y + m_translation.x + m_rotationOffset;
         }

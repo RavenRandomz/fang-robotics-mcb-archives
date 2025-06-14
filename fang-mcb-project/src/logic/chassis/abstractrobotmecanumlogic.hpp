@@ -33,21 +33,21 @@ namespace logic
          * rotational convention is used. And it is recommended that the mathematical ones
          * would be the choice.
          */
-        void setMotion(const Translation2D& translation, double rotationalOffset);
+        void setMotion(const Translation2D& translation, float rotationalOffset);
         void setTranslation(const Translation2D& translation);
-        void setRotationOffset(double rotationalOffset);
+        void setRotationOffset(float rotationalOffset);
 
         Translation2D getTranslation() const;
-        double getRotationOffset() const;
+        float getRotationOffset() const;
 
         AbstractQuadDriveData getWheelSpeeds() const;
-        double getFrontRightWheelSpeed() const;
-        double getFrontLeftWheelSpeed() const;
-        double getRearLeftWheelSpeed() const;
-        double getRearRightWheelSpeed() const;
+        float getFrontRightWheelSpeed() const;
+        float getFrontLeftWheelSpeed() const;
+        float getRearLeftWheelSpeed() const;
+        float getRearRightWheelSpeed() const;
         private:
         Translation2D m_translation{0,0};
-        double m_rotationOffset{0};
+        float m_rotationOffset{0};
         };
     }
 }

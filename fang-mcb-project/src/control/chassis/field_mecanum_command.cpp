@@ -56,7 +56,7 @@ namespace control
         void FieldMecanumCommand::executeRemoteTestFieldRotate()
         {
             const math::AbstractVector2D abstractTranslation{m_inputHandler.getChassisInputs().getRemoteTranslation()};
-            const double abstractRotation{m_inputHandler.getChassisInputs().getRemoteRotation()};
+            const float abstractRotation{m_inputHandler.getChassisInputs().getRemoteRotation()};
 
             const physics::Velocity2D translation{abstractTranslation.x * mk_motionConfig.maxXTranslation, abstractTranslation.y * mk_motionConfig.maxYTranslation};
             const RPM rotation{abstractRotation * mk_motionConfig.maxRotation};

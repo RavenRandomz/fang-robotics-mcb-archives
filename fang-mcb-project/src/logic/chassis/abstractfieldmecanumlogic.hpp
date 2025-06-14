@@ -35,9 +35,9 @@ namespace logic
          * rotational convention is used. And it is recommended that the mathematical ones
          * would be the choice.
          */
-        void setMotion(const Translation2D& translation, double rotationalOffset);
+        void setMotion(const Translation2D& translation, float rotationalOffset);
 
-        void setTotalMotion(const Translation2D& translation, double rotationOffset, const Radians& robotAngle);
+        void setTotalMotion(const Translation2D& translation, float rotationOffset, const Radians& robotAngle);
 
         /**
          * If the robot is facing forward at the field, that is 0 degrees. 
@@ -46,17 +46,17 @@ namespace logic
          */
         void setRobotAngle(const Radians& robotAngle);
         void setTranslation(const Translation2D& translation);
-        void setRotationOffset(double rotationalOffset);
+        void setRotationOffset(float rotationalOffset);
 
         Radians getRobotAngle() const;
         Translation2D getTranslation() const;
-        double getRotationOffset() const;
+        float getRotationOffset() const;
 
         AbstractQuadDriveData getWheelSpeeds() const;
-        double getFrontRightWheelSpeed() const;
-        double getFrontLeftWheelSpeed() const;
-        double getRearLeftWheelSpeed() const;
-        double getRearRightWheelSpeed() const;
+        float getFrontRightWheelSpeed() const;
+        float getFrontLeftWheelSpeed() const;
+        float getRearLeftWheelSpeed() const;
+        float getRearRightWheelSpeed() const;
 
         private:
         Translation2D fieldToRobotTranslation(const Translation2D& translation) const;

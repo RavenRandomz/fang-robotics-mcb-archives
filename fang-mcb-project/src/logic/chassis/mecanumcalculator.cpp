@@ -29,11 +29,11 @@ namespace logic
         {
             MetersPerSecond xVelocity{((mk_wheelRadius / 4.0) 
                                     * (m_quadDriveData.frontLeft - m_quadDriveData.frontRight
-                                     - m_quadDriveData.rearLeft  + m_quadDriveData.rearRight)).to<double>()};
+                                     - m_quadDriveData.rearLeft  + m_quadDriveData.rearRight)).to<float>()};
 
             MetersPerSecond yVelocity{((mk_wheelRadius / 4.0) 
                                     * (  m_quadDriveData.frontLeft + m_quadDriveData.frontRight
-                                       + m_quadDriveData.rearLeft  + m_quadDriveData.rearRight)).to<double>()};
+                                       + m_quadDriveData.rearLeft  + m_quadDriveData.rearRight)).to<float>()};
 
             return Velocity2D{xVelocity, yVelocity};
         }

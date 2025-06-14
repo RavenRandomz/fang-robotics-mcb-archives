@@ -33,7 +33,7 @@ namespace logic
              * the code will lock up for that given period.
              */
             void armingRoutine();
-            void setSpeed(double speedRangePercentage);
+            void setSpeed(float speedRangePercentage);
 
             /**
              * This is how long the pwm signal stays high each cycle.
@@ -48,11 +48,11 @@ namespace logic
             const Microseconds mk_cyclePeriod;
 
             //Maximum and minimum speed range percentages
-            const double mk_bidirectionalMin {-1.0};
-            const double mk_bidirectionalMax {1.0};
+            const float mk_bidirectionalMin {-1.0};
+            const float mk_bidirectionalMax {1.0};
 
-            const double mk_unidirectionalMin {0.0};
-            const double mk_unidirectionalMax {1.0};
+            const float mk_unidirectionalMin {0.0};
+            const float mk_unidirectionalMax {1.0};
 
             Directionality m_directionality;
 
@@ -72,12 +72,12 @@ namespace logic
             const math::CoolLerp::Vector2D mk_unidirectionalPoint2{1.0, 2000.0};
             math::CoolLerp m_unidirectionalMap{mk_unidirectionalPoint1, mk_unidirectionalPoint2};
 
-            Microseconds calculateUnidirectionalPeriod(double speedRangePercentage) const;
-            Microseconds calculateBidirectionalPeriod(double speedRangePercentage) const;
-            Microseconds calculatePeriod (double speedRangePercentage) const;
+            Microseconds calculateUnidirectionalPeriod(float speedRangePercentage) const;
+            Microseconds calculateBidirectionalPeriod(float speedRangePercentage) const;
+            Microseconds calculatePeriod (float speedRangePercentage) const;
 
 
-            void pwmWrite(double dutyCycle);
+            void pwmWrite(float dutyCycle);
         };
     }
 }

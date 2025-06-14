@@ -12,11 +12,11 @@ namespace control
 
             TurretInputHandler(Remote& remote);
 
-            double getPitch() const;
-            double getYaw() const;
+            float getPitch() const;
+            float getYaw() const;
             bool getFire() const;
         private:
-            static constexpr double mk_firingWheelThreshold{750};
+            static constexpr float mk_firingWheelThreshold{750};
             Remote& m_remote;
         };
     }

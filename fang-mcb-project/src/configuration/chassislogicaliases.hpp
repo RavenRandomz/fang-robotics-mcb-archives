@@ -11,7 +11,7 @@ namespace logic
 {
     namespace chassis
     {
-        using AbstractQuadDriveData = data::chassis::QuadDriveData<double>;
+        using AbstractQuadDriveData = data::chassis::QuadDriveData<float>;
         using QuadDriveData = data::chassis::QuadDriveData<RPM>;
         using Translation2D = math::AbstractVector2D;
 
@@ -19,7 +19,7 @@ namespace logic
         //Oof.
         using Velocity2D = data::math::Vector2D<MetersPerSecond>;
 
-        using WheelDirection = modm::Vector<double, 2>;
+        using WheelDirection = modm::Vector<float, 2>;
     }
 }
 #endif

@@ -26,13 +26,13 @@ namespace control
             /**
              * Returns the amount that the turret should rotate
              */
-            double getRemoteAngularDisplacement() const;
+            float getRemoteAngularDisplacement() const;
 
             /**
              * How fast either the chassis or the turret should
              * be rotated
              */
-            double getRemoteRotation() const;
+            float getRemoteRotation() const;
         private:
             Remote& m_remote;
         };

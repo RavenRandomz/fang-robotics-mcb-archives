@@ -102,7 +102,7 @@ namespace logic
 
             //The rotation function does not use units
             //This assumes the units are in meters per second
-            const math::AbstractVector2D unitlessTranslation{translation.x.to<double>(), translation.y.to<double>()};
+            const math::AbstractVector2D unitlessTranslation{translation.x.to<float>(), translation.y.to<float>()};
             //Rotate stripped vector
             const math::AbstractVector2D rotated{util::math::rotateVector2D(unitlessTranslation, -m_robotAngle)};
             //Convert stripped vector back into vector of units
@@ -118,7 +118,7 @@ namespace logic
 
             //The rotation function does not use units
             //This assumes the units are in meters per second
-            const math::AbstractVector2D unitlessTranslation{translation.x.to<double>(), translation.y.to<double>()};
+            const math::AbstractVector2D unitlessTranslation{translation.x.to<float>(), translation.y.to<float>()};
             //Rotate stripped vector
             const math::AbstractVector2D rotated{util::math::rotateVector2D(unitlessTranslation, m_robotAngle)};
             //Convert stripped vector back into vector of units

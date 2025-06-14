@@ -12,9 +12,9 @@ namespace util
             //In general, Wikipedia is pretty good as a math reference, too.
             //https://en.wikipedia.org/wiki/Rotation_matrix
 
-            const double angle{rotationAngle.to<double>()};
-            const double rotatedx{vector.x * (std::cos(angle)) - vector.y * (std::sin(angle))};
-            const double rotatedy{vector.x * (std::sin(angle)) + vector.y * (std::cos(angle))};
+            const float angle{rotationAngle.to<float>()};
+            const float rotatedx{vector.x * (std::cos(angle)) - vector.y * (std::sin(angle))};
+            const float rotatedy{vector.x * (std::sin(angle)) + vector.y * (std::cos(angle))};
 
             return ::math::AbstractVector2D{rotatedx, rotatedy};
         }

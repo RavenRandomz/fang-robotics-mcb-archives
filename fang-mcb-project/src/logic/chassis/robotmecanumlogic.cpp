@@ -11,9 +11,9 @@ namespace logic
         mk_verticalWheelDistance{verticalWheelDistance},
         mk_wheelRadius{wheelRadius}
         {
-            //assert(wheelRadius.to<double>() >= 0.0 && "Wheel radius must be positive");
-            //assert(horizontalWheelDistance.to<double>() >= 0.0 && "Chassis dimension must be positive");
-            //assert(verticalWheelDistance.to<double>() >= 0.0 && "Chassis dimension must be positive");
+            //assert(wheelRadius.to<float>() >= 0.0 && "Wheel radius must be positive");
+            //assert(horizontalWheelDistance.to<float>() >= 0.0 && "Chassis dimension must be positive");
+            //assert(verticalWheelDistance.to<float>() >= 0.0 && "Chassis dimension must be positive");
         }
 
         void RobotMecanumLogic::setMotion(const Velocity2D& translation, const RPM& rotation)
@@ -57,7 +57,7 @@ namespace logic
             //direction. It is desired for this to be positive
             //How many radius's per second? i.e. radians persecond
             //w_1
-            const RadianMetersPerSecond translationFactor{(m_translation.y + m_translation.x).to<double>()};
+            const RadianMetersPerSecond translationFactor{(m_translation.y + m_translation.x).to<float>()};
             const RadianMetersPerSecond rotationFactor{mk_wheelDistanceConstant * m_rotation};
             return ((1.0 / mk_wheelRadius) * (translationFactor - rotationFactor));
         }
@@ -68,7 +68,7 @@ namespace logic
             //If all of v_x is positive, then the wheels are pushing in the same
             //direction. It is desired for this to be positive
             //w_2
-            const RadianMetersPerSecond translationFactor{(m_translation.y - m_translation.x).to<double>()};
+            const RadianMetersPerSecond translationFactor{(m_translation.y - m_translation.x).to<float>()};
             const RadianMetersPerSecond rotationFactor{mk_wheelDistanceConstant * m_rotation};
             return ((1.0 / mk_wheelRadius) * (translationFactor + rotationFactor));
         }
@@ -81,7 +81,7 @@ namespace logic
             //direction. It is desired for this to be positive
             //w_3
 
-            const RadianMetersPerSecond translationFactor{(m_translation.y - m_translation.x).to<double>()};
+            const RadianMetersPerSecond translationFactor{(m_translation.y - m_translation.x).to<float>()};
             const RadianMetersPerSecond rotationFactor{mk_wheelDistanceConstant * m_rotation};
             return ((1.0 / mk_wheelRadius) * (translationFactor - rotationFactor));
         }
@@ -95,7 +95,7 @@ namespace logic
             //direction. It is desired for this to be positive
             //w_4
 
-            const RadianMetersPerSecond translationFactor{(m_translation.y + m_translation.x).to<double>()};
+            const RadianMetersPerSecond translationFactor{(m_translation.y + m_translation.x).to<float>()};
             const RadianMetersPerSecond rotationFactor{mk_wheelDistanceConstant * m_rotation};
             return ((1.0 / mk_wheelRadius) * (translationFactor + rotationFactor));
         }

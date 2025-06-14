@@ -4,6 +4,6 @@
 
 namespace math
 {
-    using AbstractVector2D = modm::Vector<double, 2>;
+    using AbstractVector2D = modm::Vector<float, 2>;
 }
 #endif

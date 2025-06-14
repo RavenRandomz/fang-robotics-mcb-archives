@@ -13,8 +13,8 @@ namespace trap
             WrappedRadians(const Radians& value);
 
             WrappedRadians(const WrappedFloat<Radians>& value);
-            static constexpr double k_pi{M_PI};
-            static constexpr double k_tau{M_PI * 2};
+            static constexpr float k_pi{M_PI};
+            static constexpr float k_tau{M_PI * 2};
         private:
             static constexpr Radians mk_minimumValue{0.0};
             static constexpr Radians mk_maximumValue{k_tau};

@@ -41,7 +41,7 @@ namespace motors
     {
         const RPM clampedSpeed{tap::algorithms::limitVal<RPM> (speed, m_minSpeed, m_maxSpeed)};
         m_speed = clampedSpeed;
-        const double speedPercentage{clampedSpeed * m_inversionMultiplier / mk_maxTheoreticalSpeed};
+        const float speedPercentage{clampedSpeed * m_inversionMultiplier / mk_maxTheoreticalSpeed};
         m_vortex.setSpeed(speedPercentage);
     }
 

@@ -34,7 +34,7 @@ namespace trap
             {
                 const TimeUnit deltaTime{m_runControllerTimer.getDurationAndReset()};
                 const ErrorType deltaError{error - m_lastError};
-                const double errorDerivative{static_cast<double>(deltaError) / static_cast<double>(deltaTime)};
+                const float errorDerivative{static_cast<float>(deltaError) / static_cast<float>(deltaTime)};
                 m_lastError = error;
                 return runController(error, errorDerivative, deltaTime);
             }
@@ -43,7 +43,7 @@ namespace trap
              * Manually include delta time (this is for testing purposes but may bear use to future testers)
              * For implementation purposes, the errorDerivative is stripped of any unit
              */
-            ControlType runController(ErrorType error, double errorDerivative, TimeUnit deltaTime)
+            ControlType runController(ErrorType error, float errorDerivative, TimeUnit deltaTime)
             {
                 float result {m_smoothPid.runController(static_cast<float>(error), static_cast<float>(errorDerivative), static_cast<float>(deltaTime))};
                 return ControlType{result};

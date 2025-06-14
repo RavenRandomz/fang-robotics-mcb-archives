@@ -13,7 +13,7 @@ namespace motors
                       const Hertz& pinFrequency,
                       data::motors::Directionality directionality,
                       bool inverted,
-                      double gearRatio):
+                      float gearRatio):
                       RepeatUltraMk2{drivers, controllerInputVoltage, pwmPin, pinFrequency, directionality, inverted},
                       m_gearRatio{gearRatio}
     {}
@@ -64,7 +64,7 @@ namespace motors
         return shaftSpeed * m_gearRatio;
     }
 
-    double GearboxRepeatUltraMk2::getGearRatio() const
+    float GearboxRepeatUltraMk2::getGearRatio() const
     {
         return m_gearRatio;
     }

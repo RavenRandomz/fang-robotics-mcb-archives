@@ -25,7 +25,7 @@ namespace trap
                 tap::can::CanBus canBus;
                 const char* name;
                 bool inverted;
-                double gearRatio;
+                float gearRatio;
                 DjiSpeedPid::Config speedPidConfig;
                 bool currentControl = true;
             };
@@ -56,7 +56,7 @@ namespace trap
              * However, taproot ended up keeping the regular motorID
              */
             DjiGM6020(Drivers& drivers, tap::motor::MotorId motorId, tap::can::CanBus canBus,
-                     const char* name, bool inverted, double gearRatio, const DjiSpeedPid::Config& speedConfig, bool currentControl);
+                     const char* name, bool inverted, float gearRatio, const DjiSpeedPid::Config& speedConfig, bool currentControl);
 
             mockable ~DjiGM6020() = default;
 
@@ -105,7 +105,7 @@ namespace trap
         private:
             tap::motor::DjiMotor m_djiMotor;
             DjiPositionPid m_speedPid;
-            double m_gearRatio;
+            float m_gearRatio;
 
             trap::algorithms::WrappedRadians m_targetPosition{Radians{0.0}};
             static constexpr int mk_GM6020CANAddressOffset{4};

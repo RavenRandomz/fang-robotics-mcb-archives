@@ -28,7 +28,7 @@ namespace motors
         {
             const Volts controllerInputVoltage;
             data::motors::Directionality directionality;
-            double gearRatio;
+            float gearRatio;
         };
 
         GearboxRepeatUltraMk2(tap::Drivers& drivers, const UnifiedProperties& unifiedProperties, const trap::gpio::PwmData& pwmData, bool inverted);
@@ -39,7 +39,7 @@ namespace motors
                       const Hertz& pinFrequency,
                       data::motors::Directionality directionality,
                       bool inverted,
-                      double gearRatio);
+                      float gearRatio);
 
         mockable ~GearboxRepeatUltraMk2() = default;
 
@@ -91,9 +91,9 @@ namespace motors
         /**
          * Returns the gear ratio: the amount of turns a motor makes per shaft rotation.
          */
-        mockable double getGearRatio() const;
+        mockable float getGearRatio() const;
     private:
-        double m_gearRatio;
+        float m_gearRatio;
         RPM m_speed{0};
 
         RPM motorToShaftSpeed(const RPM& motorSpeed) const;

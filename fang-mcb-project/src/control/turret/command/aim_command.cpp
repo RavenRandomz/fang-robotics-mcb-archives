@@ -40,7 +40,7 @@ namespace control
 
         void AimCommand::setPitch(const Microseconds& delta)
         {
-            const double k_pitchScaler{m_input.getPitch()};
+            const float k_pitchScaler{m_input.getPitch()};
             const RPM k_speed{k_pitchScaler * mk_motionConfig.pitchSpeed};
             const Radians k_angularDisplacement{k_speed * delta};
 
@@ -51,7 +51,7 @@ namespace control
 
         void AimCommand::setYaw(const Microseconds& delta)
         {
-            const double k_yawScaler{m_input.getYaw()};
+            const float k_yawScaler{m_input.getYaw()};
             const RPM k_speed{k_yawScaler * mk_motionConfig.yawSpeed};
             const Radians k_angularDisplacement{k_speed * delta};
 
