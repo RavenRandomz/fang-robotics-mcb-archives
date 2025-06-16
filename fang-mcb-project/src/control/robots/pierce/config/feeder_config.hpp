@@ -22,7 +22,7 @@ namespace control
         tap::can::CanBus::CAN_BUS1,
         "Feeder Motor",
         false,
-        1.0,
+        trap::motor::DjiM2006::k_factoryGearboxRatio,
         k_feederMotorPidConfig
     };
 
