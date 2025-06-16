@@ -7,7 +7,7 @@
 namespace control
 {
     using namespace units::literals;
-    static const trap::motor::DjiSpeedPid::Config k_feederMotorPidConfig 
+    static constexpr trap::motor::DjiSpeedPid::Config k_feederMotorPidConfig
     {
         5,
         100,
@@ -16,7 +16,7 @@ namespace control
         trap::motor::DjiM2006::k_maxOutput
     };
 
-    static const trap::motor::DjiM2006::Config k_feederMotorConfig
+    static constexpr trap::motor::DjiM2006::Config k_feederMotorConfig
     { 
         tap::motor::MOTOR3,
         tap::can::CanBus::CAN_BUS1,
@@ -26,7 +26,7 @@ namespace control
         k_feederMotorPidConfig
     };
 
-    static const turret::FeederSystem::Config k_feederConfig
+    static constexpr turret::FeederSystem::Config k_feederConfig
     {
         7,
         100_Hz,

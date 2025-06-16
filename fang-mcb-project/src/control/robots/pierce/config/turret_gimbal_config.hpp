@@ -5,7 +5,7 @@
 namespace control
 {
     using namespace units::literals;
-    static const trap::motor::DjiSpeedPid::Config k_pitchPidConfig
+    static constexpr trap::motor::DjiSpeedPid::Config k_pitchPidConfig
     {
         70000,
         1000,
@@ -13,7 +13,7 @@ namespace control
         1000,
         trap::motor::DjiGM6020::k_maxOutput
     };
-    static const trap::motor::DjiGM6020::Config k_pitchMotorConfig
+    static constexpr trap::motor::DjiGM6020::Config k_pitchMotorConfig
     {
         tap::motor::MOTOR2,
         tap::can::CanBus::CAN_BUS1,
@@ -24,7 +24,7 @@ namespace control
         false
     };
 
-    static const trap::motor::DjiSpeedPid::Config k_yawPidConfig
+    static constexpr trap::motor::DjiSpeedPid::Config k_yawPidConfig
     {
         50000,
         1000,
@@ -32,7 +32,7 @@ namespace control
         100,
         trap::motor::DjiGM6020::k_maxOutput
     };
-    static const trap::motor::DjiGM6020::Config k_yawConfig
+    static constexpr trap::motor::DjiGM6020::Config k_yawConfig
     {
         tap::motor::MOTOR1,
         tap::can::CanBus::CAN_BUS1,
@@ -44,7 +44,7 @@ namespace control
     };
 
     using GimbalSystem = control::turret::GimbalSystem;
-    static const GimbalSystem::Config k_gimbalConfig
+    static constexpr GimbalSystem::Config k_gimbalConfig
     {
         -25_deg,
         30_deg,

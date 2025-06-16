@@ -10,7 +10,7 @@ namespace control
 {
 
 
-    static const control::turret::TurretSubsystem::Config k_turretConfig
+    static constexpr control::turret::TurretSubsystem::Config k_turretConfig
     {
         k_gimbalConfig,
         k_ammoBoosterConfig,

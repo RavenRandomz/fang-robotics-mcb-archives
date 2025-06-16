@@ -12,8 +12,7 @@ namespace control
 
     using namespace units::literals;
 
-
-    static const trap::motor::DjiSpeedPid::Config k_flywheelMotorPidConfig 
+    static constexpr trap::motor::DjiSpeedPid::Config k_flywheelMotorPidConfig
     {
         20,
         1,
@@ -22,7 +21,7 @@ namespace control
         trap::motor::DjiM3508::k_maxOutput
     };
 
-    static const Flywheel::DriveMotor::Config k_leftFlywheelMotorConfig
+    static constexpr Flywheel::DriveMotor::Config k_leftFlywheelMotorConfig
     { 
         static_cast<tap::motor::MotorId>(tap::motor::MOTOR8),
         tap::can::CanBus::CAN_BUS1,
@@ -31,13 +30,14 @@ namespace control
         1.0,
         k_flywheelMotorPidConfig 
     };
-    static const Flywheel::Config k_leftFlywheelConfig 
+
+    static constexpr Flywheel::Config k_leftFlywheelConfig
     {
         60_mm,
         k_leftFlywheelMotorConfig
     };
 
-    static const Flywheel::DriveMotor::Config k_rightFlywheeMotorConfig 
+    static constexpr Flywheel::DriveMotor::Config k_rightFlywheeMotorConfig
     { 
         static_cast<tap::motor::MotorId>(tap::motor::MOTOR7),
         tap::can::CanBus::CAN_BUS1,
@@ -47,13 +47,13 @@ namespace control
         k_flywheelMotorPidConfig
     };
 
-    static const Flywheel::Config k_rightFlywheelConfig
+    static constexpr Flywheel::Config k_rightFlywheelConfig
     {
         150_mm,
         k_rightFlywheeMotorConfig
     };
 
-    static const AmmoBooster::Config k_ammoBoosterConfig
+    static constexpr AmmoBooster::Config k_ammoBoosterConfig
     {
         100_fps,
         k_leftFlywheelConfig,

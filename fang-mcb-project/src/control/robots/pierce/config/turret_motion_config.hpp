@@ -5,7 +5,7 @@
 namespace control
 {
     using namespace units::literals;
-    static const config::motion::TurretMotionConfig k_turretMotionConfig
+    static constexpr config::motion::TurretMotionConfig k_turretMotionConfig
     {
         40_rpm,
         120_rpm
