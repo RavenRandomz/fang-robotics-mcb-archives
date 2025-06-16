@@ -22,14 +22,14 @@ namespace control
         tap::can::CanBus::CAN_BUS1,
         "Feeder Motor",
         false,
-        1.0,
+        trap::motor::DjiM2006::k_factoryGearboxRatio,
         k_feederMotorPidConfig
     };
 
     static constexpr turret::FeederSystem::Config k_feederConfig
     {
-        7,
-        100_Hz,
+        1,
+        1_Hz,
         k_feederMotorConfig
     };
 }

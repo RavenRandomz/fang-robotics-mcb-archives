@@ -50,14 +50,12 @@ namespace control
             //If there are two rounds per revolution,
             //The wheel only needs to rotate half as fast
             //to meet the specified feedRate
-            static constexpr double k_minutesPerSecond{60.0};
-            static constexpr double k_revolutionsPerMinutePerHertz{60.0};
             const Hertz revolutionFrequency{m_feedRate / mk_roundsPerRevolution};
             //Slightly risky use to convert to preoper unit. It is not too risky since
             //We are simply converting from the frequency into how often revolutions happen.
             //This gets implicitly converted into RPM :)
-            const RPM speed{revolutionFrequency.to<double>() * k_minutesPerSecond * k_revolutionsPerMinutePerHertz};
-            return speed;
+            const units::angular_velocity::revolutions_per_second_t revolutionsPerSecond {revolutionFrequency.to<double>()};
+            return revolutionsPerSecond;
         }
     }
 }
