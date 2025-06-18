@@ -58,6 +58,7 @@ namespace control
         Pierce(Drivers& drivers);
         void initialize();
     private:
+        class CommandHandler;
         void initializeSubsystems();
         void registerSubsystems();
         void setDefaultCommands();
