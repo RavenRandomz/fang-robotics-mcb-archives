@@ -1,5 +1,6 @@
 #ifndef FANG_ROBOTICS_MCB_TURRET_UTIL_AMMO_WATCHER_HPP
 #define FANG_ROBOTICS_MCB_TURRET_UTIL_AMMO_WATCHER_HPP
+#include "control/turret/data/turret_id.hpp"
 #include "tap/communication/serial/ref_serial.hpp"
 namespace control::turret
 {
@@ -21,6 +22,7 @@ namespace control::turret
         {
             AmmoCount criticalAmmoAmount;
             AmmoCount maximumAmmoAmount;
+            TurretId turretId;
         };
         /**
          * The critical heat limit triggers a full disabling
@@ -41,6 +43,7 @@ namespace control::turret
         Referee& m_referee;
         const AmmoCount m_criticalAmmoAmount;
         const AmmoCount m_maxAmmoAmount;
+        const TurretId m_turretId;
     };
 }
 #endif
