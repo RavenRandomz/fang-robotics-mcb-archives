@@ -6,7 +6,7 @@ namespace math
     /**
      * Calculates if T is an element of [min, max]
      */
-    bool inClosedRange(T value, T min, T max)
+    inline bool inClosedRange(T value, T min, T max)
     {
         return (min <= value) && (value <= max);
     }
