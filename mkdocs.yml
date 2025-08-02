@@ -1,6 +1,46 @@
 site_name: Fang Robotics MCB
 theme:
-  name: material 
+  name: material
   palette:
-    - scheme: slate
+    scheme: slate
 
+plugins:
+  - search
+  - mkdoxy:
+      projects:
+        fang: # name of project must be alphanumeric +
+          src-dirs: fang-mcb-project/src # path to s
+          full-doc: True # if you want to generate full documentation
+          template-dir: docs-util/templates-custom
+          doxy-cfg: # standard doxygen configuration (key: value)
+            FILE_PATTERNS: "*.cpp *.h*" # specify file patterns to filter out
+            RECURSIVE: True # recursive search in source directories
+            GENERATE_TREEVIEW: True
+            CLASS_DIAGRAMS: True
+            HAVE_DOT: True
+
+nav:
+  - index.md
+  - API :
+        - fang/index.md
+        - "Links": "fang/links.md"
+        - "Classes":
+            - "Class List": "fang/annotated.md"
+            - "Class Index": "fang/classes.md"
+            - "Class Hierarchy": "fang/hierarchy.md"
+            - "Class Members": "fang/class_members.md"
+            - "Class Member Functions": "fang/class_member_functions.md"
+            - "Class Member Variables": "fang/class_member_variables.md"
+            - "Class Member Typedefs": "fang/class_member_typedefs.md"
+            - "Class Member Enumerations": "fang/class_member_enums.md"
+        - "Namespaces":
+            - "Namespace List": "fang/namespaces.md"
+            - "Namespace Members": "fang/namespace_members.md"
+            - "Namespace Member Functions": "fang/namespace_member_functions.md"
+            - "Namespace Member Variables": "fang/namespace_member_variables.md"
+            - "Namespace Member Typedefs": "fang/namespace_member_typedefs.md"
+            - "Namespace Member Enumerations": "fang/namespace_member_enums.md"
+        - "Functions": "fang/functions.md"
+        - "Variables": "fang/variables.md"
+        - "Macros": "fang/macros.md"
+        - "Files": "fang/files.md"
