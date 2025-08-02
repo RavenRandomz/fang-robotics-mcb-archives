@@ -1,5 +1,7 @@
 *.pyc
 
+Pipfile.lock
+
 fang-mcb-project/build_cache
 fang-mcb-project/build
 fang-mcb-project/Pipfile.lock
